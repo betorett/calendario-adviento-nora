@@ -167,7 +167,12 @@ function renderPolaroid(container, dayData, onComplete) {
   const imgWrap = document.createElement("div");
   imgWrap.className = "polaroid-photo-frame";
   imgWrap.appendChild(
-    createPhotoWithFallback(dayData.photo, dayData.fallbackTheme, dayData.day, dayData.title)
+    createPhotoWithFallback(
+      dayData.photo,
+      dayData.fallbackTheme,
+      dayData.day,
+      dayData.photoAlt || dayData.title
+    )
   );
   const caption = document.createElement("p");
   caption.className = "polaroid-caption";

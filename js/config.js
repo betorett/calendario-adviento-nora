@@ -117,6 +117,7 @@ export const DAYS_DATA = [
     title: "Bajo el cielo de Milán contigo 🇮🇹❤️",
     subtitle: "Recuerdo Polaroid del puente",
     photo: "assets/photos/dia-6.jpg",
+    photoAlt: "Nora y Vicent de selfie delante del Duomo de Milán",
     audio: "assets/audio/dia-6.mp3",
     caption: "6 de diciembre · Milán & tú",
     fallbackTheme: "milan-duomo",
