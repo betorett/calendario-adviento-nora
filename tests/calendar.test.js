@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 
 import { CONFIG, DAYS_DATA } from "../js/config.js";
 import { evaluateWordleGuess } from "../js/games.js";
@@ -150,6 +151,21 @@ test("getUnlockCountdownText y recuperación segura ante JSON corrupto", () => {
   assert.equal(safeManager.getState().unlockedIntro, false);
   assert.equal(safeManager.getState().soundEnabled, true);
   assert.equal(safeManager.getState().snowEnabled, true);
+});
+
+test("El día 6 usa la foto de la pareja en Milán, con texto alternativo en español", () => {
+  const day = DAYS_DATA.find((d) => d.day === 6);
+  assert.equal(day.type, "polaroid");
+  assert.equal(day.photo, "assets/photos/dia-6.jpg");
+  assert.equal(day.photoAlt, "Nora y Vicent de selfie delante del Duomo de Milán");
+  assert.match(day.caption, /Milán/);
+
+  const photoPath = new URL("../assets/photos/dia-6.jpg", import.meta.url);
+  const buf = fs.readFileSync(photoPath);
+  assert.ok(buf.length > 20 * 1024, "la foto de Milán debe existir");
+  assert.ok(buf.length < 400 * 1024, "la foto de Milán debe pesar menos de 400 KB");
+  assert.equal(buf.subarray(0, 2).toString("hex"), "ffd8");
+  assert.equal(buf.includes(Buffer.from("Exif\0\0")), false);
 });
 
 test("La música y la nieve están activadas por defecto y no pueden desactivarse", () => {
